@@ -1,0 +1,19 @@
+test_all_amounts_missing_drops_rows (test_expense_analysis.TestBoundaryCases.test_all_amounts_missing_drops_rows) ... ok
+test_all_duplicates_collapse_to_single_row (test_expense_analysis.TestBoundaryCases.test_all_duplicates_collapse_to_single_row) ... ok
+test_empty_dataframe (test_expense_analysis.TestBoundaryCases.test_empty_dataframe) ... ok
+test_missing_amount_fallback_to_overall_median (test_expense_analysis.TestBoundaryCases.test_missing_amount_fallback_to_overall_median) ... ok
+test_missing_and_invalid_dates_dropped (test_expense_analysis.TestBoundaryCases.test_missing_and_invalid_dates_dropped) ... ok
+test_missing_required_column_raises_value_error (test_expense_analysis.TestBoundaryCases.test_missing_required_column_raises_value_error) ... ok
+test_missing_text_fields_filled_with_defaults (test_expense_analysis.TestBoundaryCases.test_missing_text_fields_filled_with_defaults) ... ok
+test_nonexistent_input_file_raises_file_not_found (test_expense_analysis.TestBoundaryCases.test_nonexistent_input_file_raises_file_not_found) ... ok
+test_single_valid_record_std_is_zero (test_expense_analysis.TestBoundaryCases.test_single_valid_record_std_is_zero) ... ok
+test_zero_and_negative_amounts_dropped (test_expense_analysis.TestBoundaryCases.test_zero_and_negative_amounts_dropped) ... ok
+test_end_to_end_pipeline_creates_all_artifacts (test_expense_analysis.TestNormalCases.test_end_to_end_pipeline_creates_all_artifacts) ... ok
+test_normalization_and_comma_currency_parsing (test_expense_analysis.TestNormalCases.test_normalization_and_comma_currency_parsing) ... ok
+test_project_dataset_cleaning_and_audit (test_expense_analysis.TestNormalCases.test_project_dataset_cleaning_and_audit) ... ok
+test_summary_statistics_and_category_totals_sum (test_expense_analysis.TestNormalCases.test_summary_statistics_and_category_totals_sum) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.414s
+
+OK

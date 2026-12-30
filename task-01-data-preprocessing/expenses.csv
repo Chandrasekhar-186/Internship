@@ -1,0 +1,26 @@
+expense_id,date,category,description,amount,payment_method
+EXP001,2026-03-01,Food,Grocery supermarket run,1450.00,UPI
+EXP002,2026-03-02,Transport,Metro smart card recharge,500.00,Debit Card
+EXP003,2026-03-03,Utilities,Monthly electricity bill,1850.50,Net Banking
+EXP004,2026-03-04,  food  ,Lunch at campus canteen,180.00,cash
+EXP005,2026-03-05,Entertainment,Movie ticket booking,350.00,Credit Card
+EXP001,2026-03-01,Food,Grocery supermarket run,1450.00,UPI
+EXP006,Mar 06 2026,Education,Python programming textbook,799.00,Debit Card
+EXP007,2026-03-07,Health,Pharmacy cold medicine,,UPI
+EXP008,2026-03-08,TRANSPORT,Auto rickshaw commute,140.00,Cash
+EXP009,2026-03-09,Shopping,Cotton t-shirt purchase,"1,200.00",credit card 
+EXP010,2026-03-10,Food,Evening coffee and snacks,220.00,UPI
+EXP005,2026-03-05,entertainment,  Movie ticket booking  ,350.00,credit card
+EXP011,2026-03-11,Health,General clinic consultation,600.00,Debit Card
+EXP012,2026-03-12,,Office stationery set,260.00,Cash
+EXP013,2026/03/13,Utilities,Broadband internet bill,799.00,Net Banking
+EXP014,2026-03-14,Food,Weekend dinner with friends,980.00,
+EXP015,2026-03-15,Transport,Cab to railway station,420.00,UPI
+EXP016,2026-03-16,Education,Online data science course,1999.00,Credit Card
+EXP017,2026-03-17,Health,Vitamin supplements,450.00,UPI
+EXP018,2026-03-18,Entertainment,Music streaming subscription,199.00,Debit Card
+EXP019,2026-03-19,Shopping,USB-C charging cable,549.00,UPI
+EXP020,2026-03-20,Food,Invalid negative entry,-120.00,Cash
+EXP021,,Transport,Bus pass top-up,300.00,Cash
+EXP022,2026-03-21,Food,Fresh fruits and vegetables,,UPI
+EXP023,2026-03-10,Food,Evening coffee and snacks,220.00,UPI

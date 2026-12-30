@@ -1,0 +1,9 @@
+category,total_amount,transaction_count,average_amount,share_percent
+Food,3430.0,5,686.0,24.38
+Education,2798.0,2,1399.0,19.89
+Utilities,2649.5,2,1324.75,18.83
+Shopping,1749.0,2,874.5,12.43
+Health,1575.0,3,525.0,11.19
+Transport,1060.0,3,353.33,7.53
+Entertainment,549.0,2,274.5,3.9
+Uncategorized,260.0,1,260.0,1.85
