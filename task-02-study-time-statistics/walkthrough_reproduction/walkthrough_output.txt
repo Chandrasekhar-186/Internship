@@ -1,0 +1,24 @@
+================================================================
+WALKTHROUGH REPRODUCTION (REFERENCE INPUTS)
+================================================================
+study_hours : [1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 5.0]
+quiz_marks  : [42.0, 48.0, 55.0, 62.0, 68.0, 74.0, 81.0, 88.0]
+
+Study-hour Summary Statistics:
+  Mean                      : 2.8125
+  Median                    : 2.7500
+  Population variance (ddof=0): 1.5586
+  Sample variance (ddof=1)    : 1.7812
+  Population std dev (ddof=0) : 1.2484
+  Sample std dev (ddof=1)     : 1.3346
+
+Vector & Paired Metrics:
+  dot([1, 2, 3], [4, 5, 6])   : 32.00
+  dot(study_hours, quiz_marks): 1606.00
+  Sample covariance (ddof=1)  : 21.3036
+  Pearson correlation (r)     : 0.9950
+
+Gradient Descent on Standardized study_hours (100 iterations):
+  lr=0.01 -> w=12.9510, b=56.1629, initial_loss=4417.75, final_loss=83.1092
+  lr=0.10 -> w=14.9312, b=64.7500, initial_loss=4417.75, final_loss=2.2475
+================================================================

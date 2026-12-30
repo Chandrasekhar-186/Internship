@@ -1,0 +1,83 @@
+==============================================================================
+TASK 02 · STUDY-TIME STATISTICS & GRADIENT DESCENT REPORT
+==============================================================================
+Data Provenance: Self-created synthetic sample of 8 daily observations.
+study_hours : [1.2, 1.8, 2.1, 2.6, 3.2, 3.8, 4.3, 5.0]
+quiz_marks  : [44.0, 51.0, 54.0, 63.0, 70.0, 76.0, 80.0, 89.0]
+
+1. STEP-BY-STEP CALCULATION TABLE (BASELINE)
+Day | x (hrs) | y (marks) |   x - mx |  (x-mx)^2 |   y - my | (x-mx)(y-my) |     x*y
+------------------------------------------------------------------------------------
+  1 |    1.20 |     44.00 |   -1.800 |    3.2400 |  -21.875 |      39.3750 |   52.80
+  2 |    1.80 |     51.00 |   -1.200 |    1.4400 |  -14.875 |      17.8500 |   91.80
+  3 |    2.10 |     54.00 |   -0.900 |    0.8100 |  -11.875 |      10.6875 |  113.40
+  4 |    2.60 |     63.00 |   -0.400 |    0.1600 |   -2.875 |       1.1500 |  163.80
+  5 |    3.20 |     70.00 |    0.200 |    0.0400 |    4.125 |       0.8250 |  224.00
+  6 |    3.80 |     76.00 |    0.800 |    0.6400 |   10.125 |       8.1000 |  288.80
+  7 |    4.30 |     80.00 |    1.300 |    1.6900 |   14.125 |      18.3625 |  344.00
+  8 |    5.00 |     89.00 |    2.000 |    4.0000 |   23.125 |      46.2500 |  445.00
+------------------------------------------------------------------------------------
+Sum x = 24.00, Mean mx = 3.0000, Sum (x-mx)^2 = 12.0200
+Sum y = 527.00, Mean my = 65.8750, Sum (y-my)^2 = 1702.8750
+Sum (x-mx)(y-my) = 142.6000, Dot product sum(x*y) = 1723.60
+
+2. DESCRIPTIVE STATISTICS (POPULATION ddof=0 vs SAMPLE ddof=1)
+Study Hours (n=8):
+  Mean                         : 3.0000
+  Median                       : 2.9000
+  Population variance (ddof=0) : 1.5025  [sum((x-mx)^2) / N]
+  Sample variance (ddof=1)     : 1.7171  [sum((x-mx)^2) / (N-1)]
+  Population std dev (ddof=0)  : 1.2258
+  Sample std dev (ddof=1)      : 1.3104
+Quiz Marks (n=8):
+  Mean                         : 65.8750
+  Median                       : 66.5000
+  Population variance (ddof=0) : 212.8594
+  Sample variance (ddof=1)     : 243.2679
+  Population std dev (ddof=0)  : 14.5897
+  Sample std dev (ddof=1)      : 15.5970
+
+3. DOT PRODUCTS, COVARIANCE & PEARSON CORRELATION
+  Small vectors a = [2.0, 3.0, -1.0], b = [4.0, -2.0, 5.0]
+  dot(a, b) = (2)(4) + (3)(-2) + (-1)(5) = -3.00
+  dot(study_hours, quiz_marks)           = 1723.60
+  Population covariance (ddof=0)         = 17.8250
+  Sample covariance (ddof=1)             = 20.3714
+  Pearson correlation (r)                = 0.9967
+  Note: Correlation measures linear association only; it does NOT prove
+        that more study hours cause higher quiz marks.
+
+4. OUTLIER SENSITIVITY TEST (5.0 -> 25.0 HOURS)
+  outlier_study_hours : [1.2, 1.8, 2.1, 2.6, 3.2, 3.8, 4.3, 25.0]
+  Mean                : 3.0000 -> 5.5000 (+2.5000)
+  Median              : 2.9000 -> 2.9000 (+0.0000)  [UNCHANGED]
+  Population variance : 1.5025 -> 55.2525 (36.77x)
+  Sample variance     : 1.7171 -> 63.1457 (36.77x)
+  Sample std dev      : 1.3104 -> 7.9464
+  Sample covariance   : 20.3714 -> 86.4429
+  Pearson r           : 0.9967 -> 0.6975
+
+5. CONSTANT VECTOR TEST ([5, 5, 5, 5, 5, 5, 5, 5])
+  Mean                : 5.0000
+  Median              : 5.0000
+  Population variance : 0.0000
+  Sample variance     : 0.0000
+  Population std dev  : 0.0000
+  Sample std dev      : 0.0000
+  Sample covariance   : 0.0000
+  Pearson r           : None
+  Guard message       : Correlation undefined: zero standard deviation detected in x (constant vector). Division by zero safely prevented.
+
+6. GRADIENT DESCENT COMPARISON (lr = 0.01 vs lr = 0.10, 120 iterations)
+  Exact OLS baseline (standardized x): w*=14.5419, b*=65.8750, MSE*=1.3914
+
+  [A] Standardized study_hours (mean=0, std=1):
+    lr=0.01 | iters=120 | w=13.2544 | b=60.0426 | initial_MSE= 4552.38 | final_MSE= 38.5373
+    lr=0.10 | iters=120 | w=14.5419 | b=65.8750 | initial_MSE= 4552.38 | final_MSE=  1.3914
+    Check at iter 20: loss(lr=0.01)=2113.40 vs loss(lr=0.10)=2.3366
+
+  [B] Unscaled study_hours (raw scale):
+    lr=0.01 | iters=120 | w=17.0814 | b=12.2473 | initial_MSE= 4552.38 | final_MSE= 48.2264
+    lr=0.10 | iters= 32 | diverged=True | Diverged at iteration 32: loss exceeded stability cap (1e+10) because lr=0.1 is too large for unscaled feature scale.
+==============================================================================
+Saved charts: gd_loss_comparison.png, study_time_analysis.png
