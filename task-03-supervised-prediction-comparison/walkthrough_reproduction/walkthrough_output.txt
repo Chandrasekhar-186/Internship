@@ -1,0 +1,15 @@
+====================================================================
+WALKTHROUGH REPRODUCTION (BUILT-IN SCIKIT-LEARN DATASETS)
+====================================================================
+1. Regression — load_diabetes (single feature: bmi, n=442)
+   Dev / Test split : 353 / 89
+   DummyRegressor 5-fold CV RMSE : 77.98 +/- 7.18
+   LinearRegression 5-fold CV RMSE: 62.62 +/- 2.65
+   Selected LinearRegression held-out test RMSE: 63.73
+
+2. Classification — load_iris (4 features, 3 classes, n=150)
+   Dev / Test split : 120 / 30 (stratified)
+   LogisticRegression (scaled pipeline) 5-fold CV Acc: 0.9583 +/- 0.0264
+   KNN (k=5, scaled pipeline) 5-fold CV Acc          : 0.9583 +/- 0.0264
+   Selected LogisticRegression held-out test Acc     : 0.9333
+====================================================================

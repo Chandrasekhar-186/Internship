@@ -1,0 +1,69 @@
+==============================================================================
+TASK 03 · SUPERVISED PREDICTION COMPARISON REPORT
+==============================================================================
+TRACK 1: REGRESSION (SYNTHETIC NUMERIC DATASET, n=20, 16 dev / 4 held-out)
+Feature: weekly_practice_hours (0.5 to 10.0) | Target: skill_index (continuous)
+CV Scheme: 4-Fold KFold on development split (same split for every model)
+
+Model                  | Train RMSE |        CV RMSE |       CV MAE |        CV R^2
+--------------------------------------------------------------------------------
+Dummy (mean)           |    12.6876 | 13.2931 +/- 2.72  | 11.984 +/- 2.31 | -2.297 +/- 3.56
+Linear Regression      |     5.4847 | 5.8642 +/- 1.81  | 5.236 +/- 1.56 | -0.768 +/- 2.80
+Polynomial (deg=2)     |     1.4338 | 1.6903 +/- 0.33  | 1.392 +/- 0.41 |  0.924 +/- 0.10
+Polynomial (deg=3)     |     1.2096 | 1.3510 +/- 0.29  | 1.200 +/- 0.18 |  0.962 +/- 0.04
+Polynomial (deg=6)     |     1.0839 | 2.9220 +/- 2.29  | 2.272 +/- 1.54 |  0.853 +/- 0.14
+
+Selected Regressor (lowest CV RMSE): Polynomial (deg=3)
+Held-out Test Metrics -> RMSE: 3.4802, MAE: 3.4613, R^2: 0.9776
+
+Held-out Regression Examples:
+ practice_hours  actual_skill  predicted_skill  residual
+            0.5         25.34            28.69     -3.35
+            1.0         29.28            33.35     -4.07
+            8.0         74.05            77.36     -3.31
+            9.0         73.42            76.54     -3.12
+
+==============================================================================
+TRACK 2: CLASSIFICATION (BUILT-IN load_wine, n=178, 13 features, 3 classes)
+Split: 142 dev / 36 held-out (stratified)
+Scaling: StandardScaler placed INSIDE every scikit-learn Pipeline (no leakage)
+CV Scheme: 5-Fold StratifiedKFold on development split
+
+Model (Scaled Pipeline)  |      CV Accuracy |      CV Macro F1
+--------------------------------------------------------------
+Logistic Regression      |  0.9791 +/- 0.0277 |  0.9796 +/- 0.0273
+KNN (k=5)                |  0.9507 +/- 0.0353 |  0.9512 +/- 0.0365
+SVM (RBF, C=1.0)         |  0.9862 +/- 0.0169 |  0.9865 +/- 0.0167
+
+Selected Classifier (highest CV Macro F1): SVM (RBF, C=1.0)
+Held-out Test Accuracy : 0.9722
+Held-out Test Macro F1 : 0.9710
+
+Held-out Classification Report:
+              precision    recall  f1-score   support
+
+     class_0     1.0000    1.0000    1.0000        12
+     class_1     0.9333    1.0000    0.9655        14
+     class_2     1.0000    0.9000    0.9474        10
+
+    accuracy                         0.9722        36
+   macro avg     0.9778    0.9667    0.9710        36
+weighted avg     0.9741    0.9722    0.9720        36
+
+Sample Held-out Predictions (first 6 test rows):
+ sample_idx actual_class predicted_class  confidence  correct
+          0      class_0         class_0      0.9893     True
+          1      class_2         class_2      0.5472     True
+          2      class_0         class_0      0.9919     True
+          3      class_1         class_1      0.8313     True
+          4      class_1         class_1      0.9534     True
+          5      class_0         class_0      0.9912     True
+
+Confusion Matrix (rows=actual, cols=predicted):
+[[12  0  0]
+ [ 0 14  0]
+ [ 0  1  9]]
+==============================================================================
+Saved charts: regression_comparison.png, classification_comparison.png
+Note: Results apply only to these teaching/synthetic datasets and must NOT
+      be generalized to unrelated real-world deployments.
